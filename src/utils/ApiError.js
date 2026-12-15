@@ -6,13 +6,13 @@ class ApiError extends Error{
         statck=""
     ){
         super(message)
-        this.statusCode=StatusCode
+        this.statusCode=statusCode
         this.message=message
         this.success=false
         this.errors=errors
 
-        if(statck){
-            this.stack=statck
+        if(stack){
+            this.stack=stack
         }else{
             Error.captureStackTrace(this,this.constructor)
         }
